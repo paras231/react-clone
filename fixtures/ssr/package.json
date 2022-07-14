@@ -16,11 +16,11 @@
     "react-dom": "link:../../build/node_modules/react-dom"
   },
   "scripts": {
-    "start": "concurrently \"npm run start:server\" \"npm run start:client\"",
-    "start:client": "PORT=3001 react-scripts start",
-    "start:server": "NODE_ENV=development node server",
-    "start:prod": "react-scripts build && NODE_ENV=production node server",
-    "build": "react-scripts build",
+    "start": "node init && concurrently \"npm run start:server\" \"npm run start:client\"",
+    "start:client": "node init && PORT=3001 react-scripts start",
+    "start:server": "node init && NODE_ENV=development node server",
+    "start:prod": "node init && react-scripts build && NODE_ENV=production node server",
+    "build": "node init && react-scripts build",
     "test": "react-scripts test --env=jsdom",
     "eject": "react-scripts eject"
   }

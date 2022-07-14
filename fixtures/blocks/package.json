@@ -13,10 +13,10 @@
   "scripts": {
     "prestart": "cp -r ../../build/node_modules/* ./node_modules/",
     "prebuild": "cp -r ../../build/node_modules/* ./node_modules/",
-    "start": "concurrently \"npm run start:client\" \"npm run start:api\"",
-    "start:api": "json-server --watch db.json --port 3001 --delay 1000 --middlewares delay.js",
-    "start:client": "react-scripts start",
-    "build": "react-scripts build",
+    "start": "node init && concurrently \"npm run start:client\" \"npm run start:api\"",
+    "start:api": "node init && json-server --watch db.json --port 3001 --delay 1000 --middlewares delay.js",
+    "start:client": "node init && react-scripts start",
+    "build": "node init && react-scripts build",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {
