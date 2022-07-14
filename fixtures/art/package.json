@@ -11,6 +11,6 @@
     "webpack": "^1.14.0"
   },
   "scripts": {
-    "build": "webpack app.js bundle.js"
+    "build": "node init && webpack app.js bundle.js"
   }
 }
